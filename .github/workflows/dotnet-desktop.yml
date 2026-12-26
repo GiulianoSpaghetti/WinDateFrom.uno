@@ -26,7 +26,7 @@ jobs:
     - name: Setup .NET
       uses: actions/setup-dotnet@v4
       with:
-        dotnet-version: 10.0.x
+        dotnet-version: 11.0.x
 
     - name: Import PFX certificate
       run: |
@@ -43,13 +43,13 @@ jobs:
 
     - name: Build UNO MSIX
       run: |
-        dotnet publish WinDateFrom/WinDateFrom.csproj -f net10.0-windows10.0.26100.0 -p:publishProfile=.\WinDateFrom\Properties\PublishProfiles\MSIX-win-arm64.pubxml
+        dotnet publish WinDateFrom/WinDateFrom.csproj -f net11.0-windows10.0.26100.0 -p:publishProfile=.\WinDateFrom\Properties\PublishProfiles\MSIX-win-arm64.pubxml
       shell: pwsh
 
     - name: Upload MSIX artifact
       uses: actions/upload-artifact@v4
       with:
         name: MSIX
-        path: WinDateFrom\bin\Release\net10.0-windows10.0.26100.0\AppPackages
+        path: WinDateFrom\bin\Release\net11.0-windows10.0.26100.0\AppPackages
         include-hidden-files: true
         if-no-files-found: error
